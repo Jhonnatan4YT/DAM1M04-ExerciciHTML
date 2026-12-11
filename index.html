@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AURA NOVA — Pàgina Oficial</title>
   <style>
+ 
     :root {
       --bg-dark: #07070c;
       --bg-card: #11111a;
@@ -17,11 +18,13 @@
       --border-subtle: rgba(255, 255, 255, 0.08);
       --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-dark);
@@ -30,20 +33,25 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
+
     a {
       color: inherit;
       text-decoration: none;
     }
+
     img {
       max-width: 100%;
       display: block;
     }
+
     .container {
       width: 100%;
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
+
+
     .scroll-progress-bar {
       position: fixed;
       top: 0;
@@ -55,11 +63,13 @@
       z-index: 1000;
       transform: scaleX(0);
     }
+
     @supports (animation-timeline: scroll()) {
       .scroll-progress-bar {
         animation: scaleProgress linear both;
         animation-timeline: scroll(root block);
       }
+
       .scroll-reveal {
         animation: revealUp linear both;
         animation-timeline: view();
@@ -72,24 +82,29 @@
         animation-range: entry 0% exit 100%;
       }
     }
+
     @keyframes scaleProgress {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
+
     @keyframes revealUp {
       from {
         opacity: 0;
         transform: translateY(45px) scale(0.97);
       }
-    to {
+      to {
         opacity: 1;
         transform: translateY(0) scale(1);
       }
     }
+
     @keyframes horizontalDrift {
       from { transform: translateX(8%); }
       to { transform: translateX(-18%); }
     }
+
+ 
     header {
       position: sticky;
       top: 0;
@@ -98,12 +113,14 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
     }
+
     .nav-wrapper {
       display: flex;
       justify-content: space-between;
       align-items: center;
       height: 72px;
     }
+
     .logo {
       font-size: 1.35rem;
       font-weight: 800;
@@ -113,6 +130,7 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+
     .nav-links {
       display: flex;
       gap: 2rem;
@@ -125,6 +143,8 @@
     .nav-links a:hover {
       color: var(--text-main);
     }
+
+ 
     .hero-section {
       position: relative;
       min-height: calc(100vh - 72px);
@@ -133,11 +153,15 @@
       padding: 4rem 0;
       overflow: hidden;
     }
+
+ 
     #hero-anim-toggle {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
+
+
     .hero-aura-bg {
       position: absolute;
       inset: -20%;
@@ -151,6 +175,7 @@
       animation: auraPulse 8s ease-in-out infinite alternate;
       animation-play-state: running;
     }
+
     .hero-grid {
       position: relative;
       z-index: 2;
@@ -159,6 +184,8 @@
       gap: 3.5rem;
       align-items: center;
     }
+
+  
     .toggle-control-bar {
       display: inline-flex;
       align-items: center;
@@ -172,6 +199,7 @@
       user-select: none;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
+
     .toggle-control-bar:hover {
       border-color: rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
@@ -185,6 +213,7 @@
       border-radius: 999px;
       transition: background 0.3s ease;
     }
+
     .toggle-switch-pill::after {
       content: "";
       position: absolute;
@@ -203,8 +232,11 @@
       letter-spacing: 0.04em;
       color: var(--text-main);
     }
+
     .toggle-status-on { display: inline; color: var(--accent-secondary); }
     .toggle-status-off { display: none; color: var(--text-muted); }
+
+  
     #hero-anim-toggle:checked ~ .hero-aura-bg {
       animation-play-state: paused;
       opacity: 0.35;
@@ -218,6 +250,7 @@
     #hero-anim-toggle:checked ~ .container .toggle-switch-pill {
       background: #323244;
     }
+
     #hero-anim-toggle:checked ~ .container .toggle-switch-pill::after {
       transform: translateX(-20px);
     }
@@ -229,6 +262,7 @@
     #hero-anim-toggle:checked ~ .container .toggle-status-off {
       display: inline;
     }
+
     .hero-eyebrow {
       display: block;
       font-size: 0.88rem;
@@ -246,6 +280,7 @@
       letter-spacing: -0.02em;
       margin-bottom: 1.25rem;
     }
+
     .hero-title span {
       background: linear-gradient(120deg, var(--accent-secondary), var(--accent-primary), var(--accent-pink));
       -webkit-background-clip: text;
@@ -264,6 +299,7 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -282,6 +318,7 @@
       transform: translateY(-2px);
       box-shadow: 0 14px 34px rgba(255, 42, 133, 0.45);
     }
+
     .btn-secondary {
       display: inline-flex;
       align-items: center;
@@ -299,6 +336,8 @@
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.12);
     }
+
+
     .hero-visual {
       position: relative;
       display: flex;
@@ -315,6 +354,7 @@
       animation: spinSlow 22s linear infinite;
       pointer-events: none;
     }
+
     .hero-photo-frame {
       position: relative;
       width: 100%;
@@ -332,6 +372,7 @@
       height: 100%;
       object-fit: cover;
     }
+
     .hero-photo-badge {
       position: absolute;
       bottom: 1rem;
@@ -352,6 +393,7 @@
       0% { transform: scale(1) rotate(0deg); }
       100% { transform: scale(1.14) rotate(8deg); }
     }
+
     @keyframes floatArtist {
       0% { transform: translateY(0px); }
       100% { transform: translateY(-14px); }
@@ -361,6 +403,8 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+
+ 
     .marquee-strip {
       padding: 1.4rem 0;
       border-top: 1px solid var(--border-subtle);
@@ -378,6 +422,8 @@
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.16);
     }
+
+
     .section-block {
       padding: 6rem 0;
     }
@@ -395,6 +441,7 @@
       display: block;
       margin-bottom: 0.5rem;
     }
+
     .section-title {
       font-size: clamp(2rem, 3.6vw, 2.8rem);
       font-weight: 800;
@@ -410,6 +457,7 @@
       gap: 3rem;
       align-items: center;
     }
+
     .album-artwork-wrapper {
       position: relative;
       display: flex;
@@ -427,11 +475,14 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
+
     .album-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
+
+  
     .svg-vinyl-disc {
       position: absolute;
       right: 5%;
@@ -452,6 +503,7 @@
       gap: 1rem;
       margin-bottom: 0.85rem;
     }
+
     .album-badge {
       background: rgba(0, 245, 212, 0.14);
       color: var(--accent-secondary);
@@ -462,6 +514,8 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
+
+ 
     .svg-equalizer rect {
       fill: var(--accent-secondary);
       transform-origin: bottom;
@@ -476,6 +530,7 @@
       0% { transform: scaleY(0.25); }
       100% { transform: scaleY(1); }
     }
+
     .album-title {
       font-size: 2.2rem;
       font-weight: 800;
@@ -492,6 +547,7 @@
       margin-bottom: 2rem;
       border-top: 1px solid var(--border-subtle);
     }
+
     .tracklist li {
       display: flex;
       justify-content: space-between;
@@ -504,6 +560,7 @@
     .tracklist li:hover {
       background: rgba(255, 255, 255, 0.03);
     }
+
     .track-num {
       color: var(--accent-secondary);
       font-weight: 700;
@@ -514,6 +571,8 @@
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
+
+  
     .news-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -529,6 +588,7 @@
       flex-direction: column;
       transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     }
+
     .news-card:hover {
       transform: translateY(-6px);
       background: var(--bg-card-hover);
@@ -539,6 +599,7 @@
       height: 195px;
       overflow: hidden;
     }
+
     .news-thumb img {
       width: 100%;
       height: 100%;
@@ -556,6 +617,7 @@
       flex-direction: column;
       flex-grow: 1;
     }
+
     .news-date {
       font-size: 0.8rem;
       font-weight: 600;
@@ -576,6 +638,7 @@
       margin-bottom: 1.25rem;
       flex-grow: 1;
     }
+
     .news-link {
       font-size: 0.88rem;
       font-weight: 700;
@@ -588,6 +651,8 @@
     .news-link:hover {
       color: var(--accent-secondary);
     }
+
+
     footer {
       border-top: 1px solid var(--border-subtle);
       padding: 3rem 0;
@@ -595,6 +660,8 @@
       color: var(--text-muted);
       font-size: 0.9rem;
     }
+
+   
     @media (max-width: 920px) {
       .hero-grid,
       .album-showcase {
@@ -616,6 +683,7 @@
         width: 210px;
         height: 210px;
       }
+
       .album-cover {
         width: 230px;
         height: 230px;
@@ -632,8 +700,12 @@
   </style>
 </head>
 <body>
-   <div class="scroll-progress-bar" aria-hidden="true"></div>
-    <header>
+
+
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+
+
+  <header>
     <div class="container nav-wrapper">
       <a href="#" class="logo">Aura Nova</a>
       <ul class="nav-links">
@@ -646,6 +718,7 @@
   </header>
 
   <main>
+  
     <section id="inici" class="hero-section">
       <!-- Interruptor ocult CSS pur -->
       <input type="checkbox" id="hero-anim-toggle" aria-label="Activar o desactivar animació del Hero">
@@ -665,6 +738,7 @@
                 <strong class="toggle-status-off">PAUSADA</strong>
               </span>
             </label>
+
             <span class="hero-eyebrow">Nova Era Sonora · 2026</span>
             <h1 class="hero-title">Freqüències que <span>il·luminen la foscor</span></h1>
             <p class="hero-slogan">
@@ -681,6 +755,7 @@
               <a href="#novetats" class="btn-secondary">Dates de la Gira</a>
             </div>
           </div>
+
           <div class="hero-visual">
             <div class="hero-ring" aria-hidden="true"></div>
             <figure class="hero-photo-frame">
@@ -697,11 +772,15 @@
         </div>
       </div>
     </section>
+
+   
     <div class="marquee-strip" aria-hidden="true">
       <div class="scroll-marquee-text">
         ECOS DEL BUIT · NOU ÀLBUM JA DISPONIBLE · GIRA EUROPEA 2026 · BARCELONA · BERLÍN · LONDRES · PARÍS ·
       </div>
     </div>
+
+   
     <section id="album" class="section-block">
       <div class="container">
         <div class="section-header scroll-reveal">
@@ -717,6 +796,8 @@
                 alt="Portada de l'àlbum Ecos del Buit d'Aura Nova"
               >
             </div>
+
+            <!-- Animació vectorial SVG #1: Disc de vinil giratori -->
             <svg class="svg-vinyl-disc" viewBox="0 0 200 200" aria-label="Disc de vinil animat">
               <defs>
                 <radialGradient id="vinylGrad" cx="50%" cy="50%" r="50%">
@@ -735,10 +816,12 @@
               <circle cx="100" cy="100" r="5" fill="#07070c"/>
             </svg>
           </div>
+
           <div class="album-info">
             <div class="album-meta">
               <span class="album-badge">Nou Àlbum · 2026</span>
-             <svg class="svg-equalizer" width="32" height="22" viewBox="0 0 32 22" aria-hidden="true">
+              <!-- Animació vectorial SVG #2: Equalitzador d'àudio -->
+              <svg class="svg-equalizer" width="32" height="22" viewBox="0 0 32 22" aria-hidden="true">
                 <rect x="1" y="2" width="4" height="18" rx="2"/>
                 <rect x="7.5" y="2" width="4" height="18" rx="2"/>
                 <rect x="14" y="2" width="4" height="18" rx="2"/>
@@ -751,7 +834,8 @@
             <p class="album-desc">
               Un viatge de vuit pistes gravat entre Reykjavík i Barcelona que fusiona electrònica melòdica, percussions orgàniques i passatges cinematogràfics.
             </p>
-             <ul class="tracklist">
+
+            <ul class="tracklist">
               <li>
                 <span><span class="track-num">01</span> Horitzó de Vidre</span>
                 <span class="track-time">03:48</span>
@@ -769,6 +853,7 @@
                 <span class="track-time">05:04</span>
               </li>
             </ul>
+
             <div class="hero-actions">
               <a href="#" class="btn-primary">Reproduir a Spotify</a>
               <a href="#" class="btn-secondary">Apple Music</a>
@@ -777,6 +862,8 @@
         </div>
       </div>
     </section>
+
+   
     <section id="novetats" class="section-block" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header scroll-reveal">
@@ -785,6 +872,7 @@
         </div>
 
         <div class="news-grid">
+          <!-- Notícia 1 -->
           <article class="news-card scroll-reveal">
             <div class="news-thumb">
               <img
@@ -799,7 +887,9 @@
               <a href="#" class="news-link">Conseguir entrades →</a>
             </div>
           </article>
-            <article class="news-card scroll-reveal">
+
+          <!-- Notícia 2 -->
+          <article class="news-card scroll-reveal">
             <div class="news-thumb">
               <img
                 src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80"
@@ -813,6 +903,8 @@
               <a href="#" class="news-link">Veure el videoclip →</a>
             </div>
           </article>
+
+          <!-- Notícia 3 -->
           <article class="news-card scroll-reveal">
             <div class="news-thumb">
               <img

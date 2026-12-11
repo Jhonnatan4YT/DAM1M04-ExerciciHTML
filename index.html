@@ -55,4 +55,38 @@
       z-index: 1000;
       transform: scaleX(0);
     }
-    
+    @supports (animation-timeline: scroll()) {
+      .scroll-progress-bar {
+        animation: scaleProgress linear both;
+        animation-timeline: scroll(root block);
+      }
+      .scroll-reveal {
+        animation: revealUp linear both;
+        animation-timeline: view();
+        animation-range: entry 5% cover 28%;
+      }
+
+      .scroll-marquee-text {
+        animation: horizontalDrift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+    @keyframes scaleProgress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.97);
+      }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes horizontalDrift {
+      from { transform: translateX(8%); }
+      to { transform: translateX(-18%); }
+    }

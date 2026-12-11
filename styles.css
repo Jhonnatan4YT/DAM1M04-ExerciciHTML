@@ -252,6 +252,219 @@ img {
   align-items: start;
 }
 
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin-top: 3.5rem;
+  padding-left: 2.25rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.55rem;
+  width: 2px;
+  background: linear-gradient(var(--red), var(--yellow), var(--green));
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  background: rgba(255, 250, 241, 0.58);
+  border: 1px solid var(--line);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  animation: timeline-in 0.55s ease both;
+}
+
+.timeline-item:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.timeline-item:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.timeline-item:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 1.65rem;
+  left: -2.08rem;
+  width: 14px;
+  height: 14px;
+  background: var(--red);
+  border: 4px solid var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--red);
+}
+
+.timeline-item:hover {
+  background: var(--card);
+  box-shadow: 0.65rem 0.65rem 0 var(--yellow);
+  transform: translateX(8px);
+}
+
+.timeline-year {
+  color: var(--red);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.timeline-content h3 {
+  margin-bottom: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+}
+
+.timeline-content p {
+  color: var(--muted);
+}
+
+.timeline-photo {
+  width: 100%;
+  max-height: 230px;
+  margin-top: 1.25rem;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  filter: saturate(0.82);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.timeline-item:hover .timeline-photo {
+  filter: saturate(1.1);
+  transform: scale(1.015);
+}
+
+@keyframes timeline-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  margin-top: 4.5rem;
+  background: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.carousel-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-slides {
+  display: flex;
+  width: 400%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-slide {
+  position: relative;
+  width: 25%;
+  min-height: 540px;
+  overflow: hidden;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  opacity: 0.72;
+  transform: scale(1.04);
+  transition: transform 1s ease, opacity 0.65s ease;
+}
+
+.carousel-caption {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  padding: 1.25rem;
+  color: var(--cream);
+  background: rgba(21, 18, 15, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.carousel-caption strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--yellow);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+#carousel-1:checked ~ .carousel-slides {
+  transform: translateX(0);
+}
+
+#carousel-2:checked ~ .carousel-slides {
+  transform: translateX(-25%);
+}
+
+#carousel-3:checked ~ .carousel-slides {
+  transform: translateX(-50%);
+}
+
+#carousel-4:checked ~ .carousel-slides {
+  transform: translateX(-75%);
+}
+
+#carousel-1:checked ~ .carousel-slides .carousel-slide:nth-child(1) img,
+#carousel-2:checked ~ .carousel-slides .carousel-slide:nth-child(2) img,
+#carousel-3:checked ~ .carousel-slides .carousel-slide:nth-child(3) img,
+#carousel-4:checked ~ .carousel-slides .carousel-slide:nth-child(4) img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.carousel-controls {
+  position: absolute;
+  z-index: 2;
+  right: 1.5rem;
+  bottom: 8.5rem;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.carousel-controls label {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  background: rgba(21, 18, 15, 0.72);
+  border: 1px solid rgba(244, 236, 221, 0.5);
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 800;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.carousel-controls label:hover {
+  color: var(--ink);
+  background: var(--yellow);
+  transform: scale(1.08);
+}
+
 .tabs {
   position: relative;
 }
@@ -544,6 +757,210 @@ img {
   color: var(--muted);
 }
 
+.concert-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-label {
+  padding: 0.72rem 1.35rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.filter-label:hover {
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+#filter-all:checked ~ .concert-filters label[for="filter-all"],
+#filter-upcoming:checked ~ .concert-filters label[for="filter-upcoming"],
+#filter-soldout:checked ~ .concert-filters label[for="filter-soldout"] {
+  color: var(--cream);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.concert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.concert-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 325px;
+  padding: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 rgba(198, 64, 52, 0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.35s ease;
+  animation: concert-in 0.45s ease both;
+}
+
+.concert-card:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.concert-card:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.concert-card:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.concert-card:nth-child(5) {
+  animation-delay: 0.24s;
+}
+
+.concert-card:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.concert-card:hover {
+  box-shadow: 0.75rem 0.75rem 0 var(--yellow);
+  transform: translateY(-8px);
+}
+
+.concert-card.sold-out {
+  background:
+    linear-gradient(rgba(21, 18, 15, 0.93), rgba(21, 18, 15, 0.93)),
+    var(--card);
+  color: var(--cream);
+  border-color: var(--red);
+}
+
+.concert-card.sold-out:hover {
+  box-shadow: 0.75rem 0.75rem 0 var(--red);
+}
+
+.concert-date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  color: var(--red);
+  font-family: var(--serif);
+  font-weight: 800;
+}
+
+.concert-date strong {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1;
+}
+
+.concert-date span {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.concert-card h2 {
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.concert-place {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sold-out .concert-place {
+  color: rgba(244, 236, 221, 0.65);
+}
+
+.availability {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 1.25rem;
+  padding: 0.35rem 0.7rem;
+  color: var(--green);
+  background: rgba(50, 100, 84, 0.12);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sold-out .availability {
+  color: var(--cream);
+  background: var(--red);
+}
+
+.ticket-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: auto;
+  padding-inline: 1.1rem;
+  color: var(--cream);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ticket-button:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.sold-out .ticket-button {
+  color: rgba(244, 236, 221, 0.6);
+  background: transparent;
+  border-color: rgba(244, 236, 221, 0.3);
+  pointer-events: none;
+}
+
+#filter-upcoming:checked ~ .concert-grid .concert-card.sold-out,
+#filter-soldout:checked ~ .concert-grid .concert-card:not(.sold-out) {
+  display: none;
+}
+
+#filter-upcoming:checked ~ .concert-grid .concert-card:not(.sold-out),
+#filter-soldout:checked ~ .concert-grid .concert-card.sold-out,
+#filter-all:checked ~ .concert-grid .concert-card {
+  animation: concert-in 0.45s ease both;
+}
+
+@keyframes concert-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .contact-list {
   display: grid;
   gap: 1rem;
@@ -688,6 +1105,20 @@ footer .container {
     grid-template-columns: 1fr;
   }
 
+  .concert-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-slide,
+  .carousel-slide img {
+    min-height: 440px;
+    height: 440px;
+  }
+
   .release-card {
     max-width: calc(50% - 0.75rem);
   }
@@ -730,6 +1161,37 @@ footer .container {
 
   .album-list span:last-child {
     display: none;
+  }
+
+  .timeline {
+    padding-left: 1.75rem;
+  }
+
+  .timeline-item::before {
+    left: -1.58rem;
+  }
+
+  .carousel-slide,
+  .carousel-slide img {
+    min-height: 380px;
+    height: 380px;
+  }
+
+  .carousel-controls {
+    right: 1rem;
+    bottom: 9.5rem;
+  }
+
+  .concert-filters {
+    flex-direction: column;
+  }
+
+  .filter-label {
+    text-align: center;
+  }
+
+  .concert-grid {
+    grid-template-columns: 1fr;
   }
 
   .tab-labels {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Logotip de Bad Bunny</title>
+  <rect width="64" height="64" rx="32" fill="#c64034"/>
+  <path d="M17 16h15c8 0 13 4 13 10 0 4-2 7-6 8 5 1 8 4 8 9 0 7-6 11-15 11H17V16Zm9 8v8h6c3 0 5-1 5-4s-2-4-5-4h-6Zm0 16v8h7c4 0 6-1 6-4s-2-4-6-4h-7Z" fill="#f4ecdd"/>
+  <circle cx="19" cy="13" r="4" fill="#edbd48"/>
+  <circle cx="45" cy="13" r="4" fill="#edbd48"/>
+</svg>

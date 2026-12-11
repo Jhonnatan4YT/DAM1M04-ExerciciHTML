@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pròxims concerts i disponibilitat d'entrades de Bad Bunny.">
+  <title>Bad Bunny | Concerts</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Navegació principal">
+      <a class="brand" href="index.html">
+        <img src="images/bad-bunny-logo.svg" alt="">
+        BAD <span>BUNNY</span>
+      </a>
+      <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Obrir o tancar el menú">
+      <label class="menu-button" for="menu-toggle" aria-hidden="true"><span class="menu-icon"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html">Inici</a></li>
+        <li><a href="historia.html">Història</a></li>
+        <li><a href="discografia.html">Discografia</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="concerts.html" aria-current="page">Concerts</a></li>
+        <li><a href="contacte.html">Contacte</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Gira 2026</span>
+            <h1 class="section-title">Pròxims concerts</h1>
+          </div>
+          <span class="section-number">04 / Directe</span>
+        </div>
+
+        <input class="filter-input" type="radio" name="concert-filter" id="filter-all" checked>
+        <input class="filter-input" type="radio" name="concert-filter" id="filter-upcoming">
+        <input class="filter-input" type="radio" name="concert-filter" id="filter-soldout">
+
+        <div class="concert-filters" aria-label="Filtrar concerts">
+          <label class="filter-label" for="filter-all">Tots els concerts</label>
+          <label class="filter-label" for="filter-upcoming">Pròxims concerts</label>
+          <label class="filter-label" for="filter-soldout">Exgotats</label>
+        </div>
+
+        <div class="concert-grid">
+          <article class="concert-card">
+            <time class="concert-date" datetime="2026-05-18"><strong>18</strong><span>Maig · 2026</span></time>
+            <h2>Barcelona</h2>
+            <p class="concert-place">Palau Sant Jordi</p>
+            <span class="availability">Entrades disponibles</span>
+            <a class="ticket-button" href="#" aria-label="Comprar entrades per a Barcelona">Comprar entrades</a>
+          </article>
+
+          <article class="concert-card sold-out">
+            <time class="concert-date" datetime="2026-05-23"><strong>23</strong><span>Maig · 2026</span></time>
+            <h2>Madrid</h2>
+            <p class="concert-place">Movistar Arena</p>
+            <span class="availability">Exgotat</span>
+            <a class="ticket-button" href="#" aria-label="Concert de Madrid exgotat">Exgotat</a>
+          </article>
+
+          <article class="concert-card">
+            <time class="concert-date" datetime="2026-06-06"><strong>06</strong><span>Juny · 2026</span></time>
+            <h2>Lisboa</h2>
+            <p class="concert-place">Altice Arena</p>
+            <span class="availability">Últimes entrades</span>
+            <a class="ticket-button" href="#" aria-label="Comprar entrades per a Lisboa">Comprar entrades</a>
+          </article>
+
+          <article class="concert-card">
+            <time class="concert-date" datetime="2026-06-14"><strong>14</strong><span>Juny · 2026</span></time>
+            <h2>París</h2>
+            <p class="concert-place">Accor Arena</p>
+            <span class="availability">Entrades disponibles</span>
+            <a class="ticket-button" href="#" aria-label="Comprar entrades per a París">Comprar entrades</a>
+          </article>
+
+          <article class="concert-card sold-out">
+            <time class="concert-date" datetime="2026-06-21"><strong>21</strong><span>Juny · 2026</span></time>
+            <h2>Londres</h2>
+            <p class="concert-place">The O2 Arena</p>
+            <span class="availability">Exgotat</span>
+            <a class="ticket-button" href="#" aria-label="Concert de Londres exgotat">Exgotat</a>
+          </article>
+
+          <article class="concert-card">
+            <time class="concert-date" datetime="2026-07-02"><strong>02</strong><span>Jul · 2026</span></time>
+            <h2>Berlín</h2>
+            <p class="concert-place">Uber Arena</p>
+            <span class="availability">Entrades disponibles</span>
+            <a class="ticket-button" href="#" aria-label="Comprar entrades per a Berlín">Comprar entrades</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 — Pàgina fan dedicada a Bad Bunny.</p>
+      <p>Informació fictícia de concerts.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -125,3 +125,51 @@
     .nav-links a:hover {
       color: var(--text-main);
     }
+    .hero-section {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      padding: 4rem 0;
+      overflow: hidden;
+    }
+    #hero-anim-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hero-aura-bg {
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(157, 78, 221, 0.35), transparent 45%),
+        radial-gradient(circle at 75% 65%, rgba(0, 245, 212, 0.25), transparent 45%),
+        radial-gradient(circle at 55% 20%, rgba(255, 42, 133, 0.2), transparent 40%);
+      filter: blur(55px);
+      z-index: 0;
+      pointer-events: none;
+      animation: auraPulse 8s ease-in-out infinite alternate;
+      animation-play-state: running;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .toggle-control-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.75rem;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    

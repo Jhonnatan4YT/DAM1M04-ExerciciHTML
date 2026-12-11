@@ -432,3 +432,76 @@
       height: 100%;
       object-fit: cover;
     }
+    .svg-vinyl-disc {
+      position: absolute;
+      right: 5%;
+      width: 250px;
+      height: 250px;
+      z-index: 1;
+      animation: spinVinyl 7s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .album-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .album-badge {
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--accent-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .svg-equalizer rect {
+      fill: var(--accent-secondary);
+      transform-origin: bottom;
+      animation: eqBounce 1.1s ease-in-out infinite alternate;
+    }
+    .svg-equalizer rect:nth-child(2) { animation-delay: 0.2s; fill: var(--accent-primary); }
+    .svg-equalizer rect:nth-child(3) { animation-delay: 0.45s; fill: var(--accent-pink); }
+    .svg-equalizer rect:nth-child(4) { animation-delay: 0.15s; fill: var(--accent-secondary); }
+    .svg-equalizer rect:nth-child(5) { animation-delay: 0.35s; fill: var(--accent-primary); }
+
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.25); }
+      100% { transform: scaleY(1); }
+    }
+    .album-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .album-desc {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .tracklist {
+      list-style: none;
+      margin-bottom: 2rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .tracklist li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0.4rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+
+    .tracklist li:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    

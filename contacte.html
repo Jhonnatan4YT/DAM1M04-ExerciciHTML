@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Informació de contacte i formulari de la pàgina fan de Bad Bunny.">
   <title>Bad Bunny | Contacte</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <nav class="container nav" aria-label="Navegació principal">
-      <a class="brand" href="index.html"><img src="images/bad-bunny-logo.svg" alt="">BAD <span>BUNNY</span></a>
+      <a class="brand" href="index.html">
+        <img src="images/bad-bunny-logo.svg" alt="">
+        BAD <span>BUNNY</span>
+      </a>
       <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Obrir o tancar el menú">
       <label class="menu-button" for="menu-toggle" aria-hidden="true"><span class="menu-icon"></span></label>
       <ul class="nav-links">
@@ -25,25 +29,120 @@
 
   <main>
     <section class="section">
-      <div class="container contact-grid">
-        <div>
-          <span class="eyebrow">Segueix l'artista</span>
-          <h1 class="section-title">Estigues al dia</h1>
-          <p class="lead">Consulta els canals oficials de Bad Bunny per descobrir música nova, vídeos i informació de gira.</p>
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Parlem</span>
+            <h1 class="section-title">Contacta amb nosaltres</h1>
+          </div>
+          <span class="section-number">05 / Contacte</span>
         </div>
-        <div class="contact-card">
-          <h2>Enllaços oficials</h2>
-          <p>Aquesta pàgina fan no està gestionada per l'artista.</p>
-          <ul class="contact-list">
-            <li><a href="https://www.badbunnypr.com/" target="_blank" rel="noopener noreferrer">Web oficial <span>↗</span></a></li>
-            <li><a href="https://www.youtube.com/@BadBunnyPR" target="_blank" rel="noopener noreferrer">YouTube <span>↗</span></a></li>
-            <li><a href="https://open.spotify.com/artist/4q3ewBCX7sLwd24euuVkvx" target="_blank" rel="noopener noreferrer">Spotify <span>↗</span></a></li>
-          </ul>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h2>Informació de contacte</h2>
+            <p>Pots consultar-nos per qualsevol dubte relacionat amb aquesta pàgina fan.</p>
+            <div class="contact-details">
+              <div class="contact-detail">
+                <strong>Adreça</strong>
+                <address>Carrer de la Música 24, 08001 Barcelona</address>
+              </div>
+              <div class="contact-detail">
+                <strong>Telèfon</strong>
+                <a href="tel:+34931234567">+34 931 234 567</a>
+              </div>
+              <div class="contact-detail">
+                <strong>Correu electrònic</strong>
+                <a href="mailto:info@badbunnyfan.cat">info@badbunnyfan.cat</a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" action="#" method="get">
+            <div class="form-field">
+              <label for="nom">Nom</label>
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                placeholder="Nom i cognoms"
+                autocomplete="name"
+                minlength="3"
+                maxlength="60"
+                pattern="[A-Za-zÀ-ÿ \-']{3,60}"
+                title="Escriu entre 3 i 60 lletres."
+                required>
+            </div>
+
+            <div class="form-field">
+              <label for="telefon">Telèfon</label>
+              <input
+                type="tel"
+                id="telefon"
+                name="telefon"
+                placeholder="612 345 678"
+                autocomplete="tel"
+                pattern="[0-9]{3}[ -]?[0-9]{3}[ -]?[0-9]{3}"
+                title="Introdueix un telèfon de 9 dígits."
+                required>
+            </div>
+
+            <div class="form-field full-width">
+              <label for="correu">Correu electrònic</label>
+              <input
+                type="email"
+                id="correu"
+                name="correu"
+                placeholder="nom@exemple.cat"
+                autocomplete="email"
+                maxlength="100"
+                required>
+            </div>
+
+            <div class="form-field full-width">
+              <label for="motiu">Motiu de contacte</label>
+              <select id="motiu" name="motiu" required>
+                <option value="" selected disabled>Selecciona un motiu</option>
+                <option value="informacio">Informació general</option>
+                <option value="concerts">Concerts i entrades</option>
+                <option value="discografia">Discografia</option>
+                <option value="altres">Altres consultes</option>
+              </select>
+            </div>
+
+            <div class="form-field full-width">
+              <label for="missatge">Missatge</label>
+              <textarea
+                id="missatge"
+                name="missatge"
+                placeholder="Escriu aquí el teu missatge..."
+                minlength="10"
+                maxlength="500"
+                required></textarea>
+            </div>
+
+            <p class="form-note">Tots els camps són obligatoris. El formulari no envia dades a cap servidor.</p>
+            <button class="submit-button" type="submit">Enviar missatge</button>
+          </form>
         </div>
+
+        <iframe
+          class="map-frame"
+          title="Mapa de la ubicació fictícia a Barcelona"
+          src="https://www.google.com/maps?q=Barcelona%2C%20Catalunya&z=12&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
       </div>
     </section>
   </main>
 
-  <footer><div class="container"><p>© 2026 — Pàgina fan dedicada a Bad Bunny.</p><p>Imatges: Wikimedia Commons.</p></div></footer>
+  <footer>
+    <div class="container">
+      <p>© 2026 — Pàgina fan dedicada a Bad Bunny.</p>
+      <p>Adreça i contacte ficticis.</p>
+    </div>
+  </footer>
 </body>
 </html>
